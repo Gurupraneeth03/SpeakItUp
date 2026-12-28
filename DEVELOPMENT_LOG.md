@@ -52,3 +52,44 @@ Completed locally (uncommitted — awaiting approval before staging/committing/p
 
 ### Next Suggested Task
 Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
+
+---
+
+## 2026-12-28 — Day 2: Frontend React + Vite + Tailwind CSS Setup
+
+### Status
+Completed locally (uncommitted — awaiting approval before staging/committing/pushing).
+
+### Changes Made
+- **Package & Dependencies (`frontend/package.json`, `frontend/package-lock.json`):**
+  - Initialized `speakitup-frontend` as an ES module (`"type": "module"`) with `react` (`^19.3.1`) and `react-dom` (`^19.3.1`).
+  - Added dev dependencies: `vite` (`^8.4.6`), `@vitejs/plugin-react` (`^6.4.0`), `tailwindcss` (`^4.3.5`), `@tailwindcss/vite` (`^4.3.5`), and ESLint (`eslint`, `@eslint/js`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `globals`).
+  - Configured npm scripts: `dev`, `build`, `lint`, and `preview`.
+- **Vite & Tooling Configuration:**
+  - `frontend/vite.config.js`: Configured React and Tailwind CSS v4 Vite plugins, dev server on port `5173`, and `/api` proxy to `http://localhost:5000`.
+  - `frontend/eslint.config.js`: Added flat ESLint configuration for React hooks and Vite fast refresh.
+  - `frontend/.env.example`: Added public `VITE_API_BASE_URL=/api` template (no secrets).
+- **Initial React Application Shell:**
+  - `frontend/index.html`: Added mobile-first viewport metadata, title, and `#root` mount point.
+  - `frontend/src/index.css`: Configured Tailwind CSS v4 (`@import "tailwindcss";`) and base typography.
+  - `frontend/src/main.jsx`: Mounted `<App />` inside `<StrictMode>`.
+  - `frontend/src/App.jsx`: Implemented a mobile-first SpeakItUp shell displaying the header, overview card, and 4-step Core Workflow preview.
+  - `frontend/src/services/apiClient.js`: Added a minimal `apiRequest` / `checkHealth` fetch helper reading `import.meta.env.VITE_API_BASE_URL` (removed `frontend/src/services/.gitkeep`).
+
+### Design Decisions
+- Used Tailwind CSS v4 with `@tailwindcss/vite` to keep configuration minimal while supporting mobile-first styling.
+- Configured Vite's `/api` dev proxy to `http://localhost:5000` so upcoming backend endpoints can be called without CORS friction during local development.
+- Kept existing `frontend/src/` subdirectories (`assets/`, `components/`, `hooks/`, `pages/`, `utils/`) intact with `.gitkeep` placeholders.
+
+### Verification
+- `npm run lint` in `frontend/`: passed with 0 errors/warnings.
+- `npm run build` in `frontend/`: succeeded (`dist/` generated).
+- `npm run dev` in `frontend/`: Vite dev server started on `http://localhost:5173/` and verified in a live browser session (HTTP 200, expected title/UI rendered, 0 console/page errors).
+
+### Remaining Issues / Open Items
+- Changes are currently uncommitted locally; waiting for user approval before committing/pushing to GitHub.
+- Backend (`backend/`) is not initialized yet, so `/api/health` calls from `apiClient.js` will not resolve until the Express backend is set up.
+- Authentication, voice recording, transcription, extraction, follow-up questions, and ad generation remain to be implemented in upcoming tasks.
+
+### Next Suggested Task
+Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
