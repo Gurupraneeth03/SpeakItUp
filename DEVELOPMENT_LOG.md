@@ -93,3 +93,40 @@ Completed locally (uncommitted — awaiting approval before staging/committing/p
 
 ### Next Suggested Task
 Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
+
+---
+
+## 2026-12-29 — Day 3: Tailwind CSS Design System (Colors, Typography, Spacing & Reusable Styles)
+
+### Status
+Completed locally (uncommitted — awaiting approval before staging/committing/pushing).
+
+### Changes Made
+- **Typography & Font Loading (`frontend/index.html`):**
+  - Added Google Fonts (`Plus Jakarta Sans` for English/UI and `Noto Sans Telugu` for Telugu script) with `preconnect` and `display=swap`, and updated `<body>` to use `bg-surface text-ink antialiased`.
+- **Tailwind CSS v4 Design Tokens & Reusable Styles (`frontend/src/index.css`):**
+  - Configured `@theme` tokens:
+    - **Typography:** `--font-sans` (`Plus Jakarta Sans`, `Noto Sans Telugu`, system fallbacks) and `--font-telugu` (`Noto Sans Telugu`).
+    - **Colors:** Warm saffron/amber brand palette (`--color-brand-*`), WhatsApp/success emerald accent (`--color-whatsapp-*`), warm stone surface/border/ink neutrals (`--color-surface*`, `--color-border*`, `--color-ink*`), and semantic danger/warning tokens (`--color-danger-*`, `--color-warning-*`).
+    - **Spacing, Radii & Shadows:** Mobile-first spacing tokens (`--spacing-page-x`, `--spacing-page-y`, `--spacing-card`, `--spacing-touch` at `2.75rem` / `44px` for accessible tap targets), radii (`--radius-card`, `--radius-button`, `--radius-input`, `--radius-pill`), and subtle card shadows (`--shadow-card`, `--shadow-elevated`).
+  - Added `@layer components` reusable classes: `.app-shell`, `.page-container`, `.card`, `.card-muted`, `.section-label`, `.btn`, `.btn-primary`, `.btn-whatsapp`, `.btn-secondary`, `.badge`, `.badge-brand`, `.badge-whatsapp`, `.badge-warning`, `.input-field`, and `.telugu-text` (with `line-height: 1.65` for Telugu script legibility).
+- **App Shell Integration (`frontend/src/App.jsx`):**
+  - Refactored the SpeakItUp shell to use the new semantic design tokens and reusable component classes (`app-shell`, `page-container`, `card`, `section-label`, `badge-brand`, `badge-whatsapp`, `telugu-text`), including a Telugu sample line to verify `Noto Sans Telugu` rendering.
+
+### Design Decisions
+- Used Tailwind CSS v4's native `@theme` directive in `frontend/src/index.css` rather than adding a legacy `tailwind.config.js`, keeping configuration aligned with `@tailwindcss/vite`.
+- Included `Noto Sans Telugu` alongside `Plus Jakarta Sans` with increased line-height (`1.65`) in `.telugu-text` so Telugu vowel signs and stacked glyphs remain clear on mobile screens.
+- Enforced a `44px` (`2.75rem`) minimum height token (`--spacing-touch`) on `.btn` and `.input-field` for mobile accessibility.
+
+### Verification
+- `npm run lint` in `frontend/`: passed with 0 errors/warnings.
+- `npm run build` in `frontend/`: succeeded (`dist/assets/index-mwcS38zF.css` `15.53 kB`, `dist/assets/index-CsbymU7V.js` `220.98 kB`).
+- `npm run dev` in `frontend/` verified in a live browser session at `http://localhost:5173/`: HTTP `200 OK`, Google Fonts (`Plus Jakarta Sans` and `Noto Sans Telugu`) loaded, Telugu and English content and workflow cards rendered cleanly with 0 console/page errors.
+
+### Remaining Issues / Open Items
+- Changes are currently uncommitted locally; waiting for user approval before committing/pushing to GitHub.
+- `backend/` is not initialized yet, so `/api/health` calls from `apiClient.js` remain unbacked until the Express server is created.
+- `.btn-*` and `.input-field` styles are defined and compiled, and will be exercised interactively when the voice recording, follow-up form, and WhatsApp ad copy/share features are built.
+
+### Next Suggested Task
+Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
