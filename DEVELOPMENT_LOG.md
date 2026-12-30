@@ -130,3 +130,46 @@ Completed locally (uncommitted — awaiting approval before staging/committing/p
 
 ### Next Suggested Task
 Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
+
+---
+
+## 2026-12-30 — Day 4: SpeakItUp Landing Page (Branding, Features & Navigation)
+
+### Status
+Completed locally (uncommitted — awaiting approval before staging/committing/pushing).
+
+### Changes Made
+- **Navigation Component (`frontend/src/components/Navbar.jsx`):**
+  - Built a sticky, mobile-first navigation bar with SpeakItUp branding (`SI` badge, `SpeakItUp` title, `Voice to WhatsApp Ads` subtitle) linking to `#top`.
+  - Added desktop navigation links (`Features`, `How It Works`, `Sample Ad`) and a `Get Started` CTA (`#get-started`).
+  - Added an accessible mobile menu toggle button (`aria-expanded`, `aria-controls`, `aria-label`) that opens/closes a mobile navigation drawer and collapses on link selection.
+- **Landing Page (`frontend/src/pages/LandingPage.jsx`):**
+  - **Hero & Product Description:** Added SpeakItUp positioning badges, headline, English product overview for Telugu-speaking home businesses, Telugu sample tagline using `.telugu-text`, and action links (`#how-it-works`, `#sample-ad`).
+  - **Features (`#features`):** Added a responsive 2-column feature grid covering Telugu & Tenglish voice input, zero-fabrication extraction, smart follow-up questions, and bilingual WhatsApp ads.
+  - **Core Workflow (`#how-it-works`):** Added the 4-step workflow (Record Voice, Transcribe & Extract, Answer Follow-Ups, Share on WhatsApp).
+  - **Sample Output Preview (`#sample-ad`):** Added a side-by-side static preview comparing a Tenglish spoken input with generated Telugu and English WhatsApp ad copy.
+  - **Closing CTA & Footer (`#get-started`):** Added closing call-to-action card and footer.
+- **App Integration & Directory Cleanup (`frontend/src/App.jsx`):**
+  - Replaced the Day 3 design-system placeholder in `App.jsx` with `<Navbar />` and `<LandingPage />` inside `.app-shell`.
+  - Removed obsolete `.gitkeep` placeholders from `frontend/src/components/` and `frontend/src/pages/`.
+
+### Design Decisions
+- Reused the Day 3 Tailwind CSS v4 design tokens and component classes (`.app-shell`, `.card`, `.card-muted`, `.btn`, `.btn-primary`, `.btn-whatsapp`, `.btn-secondary`, `.badge-*`, `.telugu-text`) without modifying `frontend/src/index.css`.
+- Kept the Sample Output section as a static, clearly labeled preview rather than simulating unbuilt backend transcription/extraction APIs.
+- Used `scroll-mt-20` on section anchors so sticky navbar links scroll cleanly without covering section headings.
+
+### Verification
+- `npm run lint` in `frontend/`: passed with 0 errors/warnings.
+- `npm run build` in `frontend/`: succeeded (`dist/index.html` `0.97 kB`, `dist/assets/index-B1OMdCTP.css` `20.94 kB`, `dist/assets/index-JI8IOGic.js` `228.53 kB`).
+- `npm run dev` in `frontend/` verified in a live browser session at `http://localhost:5173/`:
+  - HTTP `200 OK` with 0 console errors and 0 uncaught page errors.
+  - Desktop anchor navigation (`#sample-ad`) scrolled the target section into view cleanly.
+  - Mobile viewport (`375x812`) verified with 0 horizontal overflow and working open/close mobile menu toggle.
+
+### Remaining Issues / Open Items
+- Changes are currently uncommitted locally; waiting for user approval before staging, committing, or pushing to GitHub.
+- `backend/` is not initialized yet, so `/api/health` calls from `apiClient.js` remain unbacked until the Express server is created.
+- Interactive voice recording, transcription, AI extraction, follow-up questions, and WhatsApp share/copy flows remain to be built in upcoming tasks.
+
+### Next Suggested Task
+Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
