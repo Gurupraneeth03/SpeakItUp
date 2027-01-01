@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import SellerDashboardPage from './pages/SellerDashboardPage';
 
 function getViewFromHash(hash) {
   if (hash === '#login') {
@@ -10,6 +11,9 @@ function getViewFromHash(hash) {
   }
   if (hash === '#register') {
     return 'register';
+  }
+  if (hash === '#dashboard') {
+    return 'dashboard';
   }
   return 'landing';
 }
@@ -31,7 +35,7 @@ function App() {
   const handleNavigate = (view, sectionId) => {
     setCurrentView(view);
 
-    if (view === 'login' || view === 'register') {
+    if (view === 'login' || view === 'register' || view === 'dashboard') {
       const targetHash = `#${view}`;
       if (window.location.hash !== targetHash) {
         window.history.pushState(null, '', targetHash);
@@ -60,6 +64,7 @@ function App() {
       <Navbar currentView={currentView} onNavigate={handleNavigate} />
       {currentView === 'login' && <LoginPage onNavigate={handleNavigate} />}
       {currentView === 'register' && <RegisterPage onNavigate={handleNavigate} />}
+      {currentView === 'dashboard' && <SellerDashboardPage />}
       {currentView === 'landing' && <LandingPage onNavigate={handleNavigate} />}
     </div>
   );

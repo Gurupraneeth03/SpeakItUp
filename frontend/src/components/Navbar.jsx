@@ -66,6 +66,16 @@ export default function Navbar({ currentView = 'landing', onNavigate }) {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={() => handleViewClick('dashboard')}
+              aria-current={currentView === 'dashboard' ? 'page' : undefined}
+              className={`btn btn-secondary ${
+                currentView === 'dashboard' ? 'border-brand-600 bg-brand-50 text-brand-800' : ''
+              }`}
+            >
+              Dashboard
+            </button>
+            <button
+              type="button"
               onClick={() => handleViewClick('login')}
               aria-current={currentView === 'login' ? 'page' : undefined}
               className={`btn btn-secondary ${
@@ -140,6 +150,16 @@ export default function Navbar({ currentView = 'landing', onNavigate }) {
             ))}
           </ul>
           <div className="mt-3 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => handleViewClick('dashboard')}
+              aria-current={currentView === 'dashboard' ? 'page' : undefined}
+              className={`btn btn-secondary col-span-2 w-full ${
+                currentView === 'dashboard' ? 'border-brand-600 bg-brand-50 text-brand-800' : ''
+              }`}
+            >
+              Seller Dashboard
+            </button>
             <button
               type="button"
               onClick={() => handleViewClick('login')}

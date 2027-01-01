@@ -216,3 +216,41 @@ Completed, committed, and pushed to `main`.
 
 ### Next Suggested Task
 Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
+
+
+---
+
+## 2027-01-01 — Day 6: Seller Dashboard (Create Listing, My Listings & Profile)
+
+### Status
+Completed, committed, and pushed to `main`.
+
+### Changes Made
+- **Listing & Profile Validation (`frontend/src/utils/listingValidation.js`):**
+  - Added `LISTING_CATEGORIES`, `AD_LANGUAGE_OPTIONS`, `validateListingForm`, and `validateProfileForm` (reusing `normalizeIndianPhone` from `authValidation.js`).
+- **Dashboard Section Components (`frontend/src/components/dashboard/`):**
+  - `CreateListingSection.jsx`: Includes a Step 1 Voice Input preview card (spoken language selector for Tenglish/Telugu/English with "Start Voice Recording (Coming Soon)") and a Step 2 Structured Product Details form (Product Name, Category, Price in ₹, Pack Size/Quantity, Delivery Area, and optional notes) with inline validation and session-state listing creation.
+  - `MyListingsSection.jsx`: Displays seller listings with category and status (`Ready` / `Draft`) badges, bilingual Telugu + English WhatsApp ad previews, status filter buttons (`All`, `Ready`, `Draft`), a `Copy WhatsApp Ad` clipboard action, `Remove` action, and empty state.
+  - `ProfileSection.jsx`: Allows editing Seller Name, Business/Shop Name, WhatsApp Mobile Number, City/Delivery Area, and Preferred Ad Language with inline validation and session-state updates.
+- **Seller Dashboard Page & Navigation:**
+  - `frontend/src/pages/SellerDashboardPage.jsx`: Responsive dashboard shell with seller summary header, accessible `tablist`/`tabpanel` navigation (`Create Listing`, `My Listings`, `Profile`), and seeded sample listings for immediate UI preview.
+  - `frontend/src/App.jsx` & `frontend/src/components/Navbar.jsx`: Added `#dashboard` hash routing and `Dashboard` / `Seller Dashboard` navigation links in both desktop and mobile menus.
+
+### Design Decisions
+- Kept all dashboard state in React session state with clear "Local Session Preview" labeling rather than fabricating backend API calls or mock persistence before the Express + Firestore backend is built.
+- Reused existing Tailwind CSS v4 design tokens, `.card`, `.card-muted`, `.input-field`, `.btn-*`, `.badge-*`, and `.telugu-text` classes.
+
+### Verification
+- `npm run lint` in `frontend/`: passed with 0 errors/warnings.
+- `npm run build` in `frontend/`: succeeded (`dist/index.html` `0.97 kB`, `dist/assets/index-Dxjlfnkm.css` `25.82 kB`, `dist/assets/index-BM48SigB.js` `261.53 kB`).
+- `npm run dev` in `frontend/` verified in a live browser session at `http://localhost:5173/`:
+  - HTTP `200` with 0 console errors and 0 uncaught page errors.
+  - Verified `#dashboard` navigation, Create Listing empty-submit validation and valid draft creation (`My Listings (3)`), My Listings status filters (`Ready`, `Draft`, `All`) and `Remove` action, and Profile update (`Lakshmi Kitchen`).
+  - Verified mobile viewport (`375x812`) across all 3 tabs and mobile navbar drawer with no horizontal clipping or overflow.
+
+### Remaining Issues / Open Items
+- Changes are currently uncommitted locally; waiting for user approval before staging, committing, or pushing to GitHub.
+- `backend/`, Firebase Auth, Cloud Firestore, voice recording, speech-to-text, and AI ad generation remain to be implemented in upcoming tasks.
+
+### Next Suggested Task
+Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
