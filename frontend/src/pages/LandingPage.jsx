@@ -56,7 +56,7 @@ const WORKFLOW_STEPS = [
   },
 ];
 
-export default function LandingPage() {
+export default function LandingPage({ onNavigate }) {
   return (
     <main id="top" className="mx-auto w-full max-w-4xl px-page-x py-8 sm:py-12">
       {/* Hero Section */}
@@ -86,11 +86,22 @@ export default function LandingPage() {
         </p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a href="#how-it-works" className="btn btn-primary">
-            See How It Works
-          </a>
+          <button
+            type="button"
+            onClick={() => onNavigate?.('register')}
+            className="btn btn-primary"
+          >
+            Register as Seller
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate?.('login')}
+            className="btn btn-secondary"
+          >
+            Seller Login
+          </button>
           <a href="#sample-ad" className="btn btn-secondary">
-            View Sample WhatsApp Ad
+            View Sample Ad
           </a>
         </div>
       </section>
@@ -215,12 +226,20 @@ export default function LandingPage() {
           coming up next.
         </p>
         <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="#features" className="btn btn-whatsapp">
-            Review Features
-          </a>
-          <a href="#top" className="btn btn-secondary">
-            Back to Top
-          </a>
+          <button
+            type="button"
+            onClick={() => onNavigate?.('register')}
+            className="btn btn-whatsapp"
+          >
+            Create Seller Account
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate?.('login')}
+            className="btn btn-secondary"
+          >
+            Seller Sign In
+          </button>
         </div>
       </section>
 

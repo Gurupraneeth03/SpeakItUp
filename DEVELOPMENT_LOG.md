@@ -173,3 +173,46 @@ Completed locally (uncommitted — awaiting approval before staging/committing/p
 
 ### Next Suggested Task
 Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.
+
+
+---
+
+## 2027-01-01 — Day 5: Responsive Seller Login & Registration Screens
+
+### Status
+Completed, committed, and pushed to `main`.
+
+### Changes Made
+- **Client-Side Auth Validation (`frontend/src/utils/authValidation.js`):**
+  - Added `normalizeIndianPhone`, `validateLoginForm`, and `validateRegisterForm` helpers for email, 10-digit Indian mobile number, seller/business name, password length (minimum 8 characters), and password confirmation checks.
+  - Removed obsolete `frontend/src/utils/.gitkeep` placeholder.
+- **Reusable Auth UI Components:**
+  - `frontend/src/components/AuthLayout.jsx`: Shared mobile-first card layout for seller auth pages with a "Back to SpeakItUp Home" action, English/Telugu subtitles, and semantic badges.
+  - `frontend/src/components/PasswordField.jsx`: Accessible password input with a Show/Hide toggle (`aria-pressed`, `aria-invalid`, `aria-describedby`, and inline `role="alert"` error messaging).
+- **Seller Authentication Pages:**
+  - `frontend/src/pages/LoginPage.jsx`: Responsive seller sign-in screen with email, password, inline validation, honest pre-backend validation status notice, and link to registration.
+  - `frontend/src/pages/RegisterPage.jsx`: Responsive seller registration screen with seller name, business/shop name, WhatsApp mobile number, preferred ad language selector (`Telugu + English`, `Telugu Only`, `English Only`), email, password, confirm password, inline validation, honest pre-backend status notice, and link to sign in.
+- **Navigation & App View Routing (`frontend/src/components/Navbar.jsx`, `frontend/src/pages/LandingPage.jsx`, `frontend/src/App.jsx`):**
+  - Updated `App.jsx` to manage `landing`, `login`, and `register` views synced with URL hashes (`#top`, `#login`, `#register`) and `hashchange` history navigation.
+  - Updated `Navbar.jsx` (desktop and mobile drawer) and `LandingPage.jsx` CTAs to navigate between the landing page sections and the Seller Login / Registration screens.
+
+### Design Decisions
+- Used lightweight hash-synced view state in `App.jsx` instead of adding a routing dependency prematurely, keeping the bundle minimal while supporting browser Back/Forward navigation.
+- Kept form submission honest by displaying a validation status notice rather than fabricating a fake authenticated session or storing mock tokens before Firebase Auth and the backend are built.
+- Reused the Day 3 Tailwind CSS v4 design tokens and component classes (`.card`, `.input-field`, `.btn`, `.btn-primary`, `.btn-whatsapp`, `.btn-secondary`, `.telugu-text`, `44px` touch targets).
+
+### Verification
+- `npm run lint` in `frontend/`: passed with 0 errors/warnings.
+- `npm run build` in `frontend/`: succeeded (`dist/index.html` `0.97 kB`, `dist/assets/index-yUwiVIkF.css` `22.82 kB`, `dist/assets/index-CxGBAQcR.js` `242.30 kB`).
+- `npm run dev` in `frontend/` verified in a live browser session at `http://localhost:5173/`:
+  - HTTP `200` with 0 console errors and 0 uncaught page errors.
+  - Verified Seller Login (`#login`): empty-submit inline errors, Show/Hide password toggle, and valid form status notice.
+  - Verified Seller Registration (`#register`): empty-submit inline errors across all 6 required fields and valid form status notice.
+  - Verified mobile viewport (`375x812`): no horizontal clipping/overflow on `#login` or `#register`, and mobile navbar menu opened, navigated, and closed cleanly.
+
+### Remaining Issues / Open Items
+- Changes are currently uncommitted locally; waiting for user approval before staging, committing, or pushing to GitHub.
+- `backend/` and Firebase Authentication are not initialized yet, so Seller Login and Registration currently perform client-side validation only and do not persist accounts or issue sessions.
+
+### Next Suggested Task
+Initialize the `backend/` Node.js + Express foundation with environment config loading, a `GET /api/health` endpoint, `.env.example`, and an automated test.

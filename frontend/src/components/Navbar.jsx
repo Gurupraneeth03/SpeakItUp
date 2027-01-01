@@ -1,15 +1,26 @@
 import { useState } from 'react';
 
 const NAV_LINKS = [
-  { label: 'Features', href: '#features' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Sample Ad', href: '#sample-ad' },
+  { label: 'Features', sectionId: 'features' },
+  { label: 'How It Works', sectionId: 'how-it-works' },
+  { label: 'Sample Ad', sectionId: 'sample-ad' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ currentView = 'landing', onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleLinkClick = () => {
+  const handleSectionClick = (event, sectionId) => {
+    if (onNavigate) {
+      event.preventDefault();
+      onNavigate('landing', sectionId);
+    }
+    setMenuOpen(false);
+  };
+
+  const handleViewClick = (view) => {
+    if (onNavigate) {
+      onNavigate(view);
+    }
     setMenuOpen(false);
   };
 
@@ -21,6 +32,7 @@ export default function Navbar() {
       >
         <a
           href="#top"
+          onClick={(event) => handleSectionClick(event, 'top')}
           className="flex items-center gap-2.5 rounded-button focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
         >
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-button bg-brand-600 text-sm font-bold text-white shadow-card">
@@ -37,12 +49,13 @@ export default function Navbar() {
         </a>
 
         {/* Desktop navigation */}
-        <div className="hidden items-center gap-6 sm:flex">
+        <div className="hidden items-center gap-5 sm:flex">
           <ul className="flex items-center gap-5">
             {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+              <li key={link.sectionId}>
                 <a
-                  href={link.href}
+                  href={`#${link.sectionId}`}
+                  onClick={(event) => handleSectionClick(event, link.sectionId)}
                   className="text-sm font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
                 >
                   {link.label}
@@ -50,9 +63,26 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a href="#get-started" className="btn btn-primary">
-            Get Started
-          </a>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleViewClick('login')}
+              aria-current={currentView === 'login' ? 'page' : undefined}
+              className={`btn btn-secondary ${
+                currentView === 'login' ? 'border-brand-600 bg-brand-50 text-brand-800' : ''
+              }`}
+            >
+              Seller Login
+            </button>
+            <button
+              type="button"
+              onClick={() => handleViewClick('register')}
+              aria-current={currentView === 'register' ? 'page' : undefined}
+              className="btn btn-primary"
+            >
+              Get Started
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu toggle */}
@@ -98,10 +128,10 @@ export default function Navbar() {
         >
           <ul className="space-y-1">
             {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+              <li key={link.sectionId}>
                 <a
-                  href={link.href}
-                  onClick={handleLinkClick}
+                  href={`#${link.sectionId}`}
+                  onClick={(event) => handleSectionClick(event, link.sectionId)}
                   className="flex min-h-touch items-center rounded-button px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
                 >
                   {link.label}
@@ -109,13 +139,26 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a
-            href="#get-started"
-            onClick={handleLinkClick}
-            className="btn btn-primary mt-3 w-full"
-          >
-            Get Started
-          </a>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => handleViewClick('login')}
+              aria-current={currentView === 'login' ? 'page' : undefined}
+              className={`btn btn-secondary w-full ${
+                currentView === 'login' ? 'border-brand-600 bg-brand-50 text-brand-800' : ''
+              }`}
+            >
+              Seller Login
+            </button>
+            <button
+              type="button"
+              onClick={() => handleViewClick('register')}
+              aria-current={currentView === 'register' ? 'page' : undefined}
+              className="btn btn-primary w-full"
+            >
+              Get Started
+            </button>
+          </div>
         </div>
       )}
     </header>
